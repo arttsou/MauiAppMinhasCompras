@@ -1,8 +1,8 @@
 namespace MauiAppMinhasCompras.Views;
 
-public partial class Editar_Produto : ContentPage
+public partial class EditarProduto : ContentPage
 {
-	public Editar_Produto()
+	public EditarProduto()
 	{
 		InitializeComponent();
 	}
