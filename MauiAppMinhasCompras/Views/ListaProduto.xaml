@@ -13,9 +13,9 @@
     <SearchBar x:Name="txt_search" 
                Placeholder="Busca de Produtos"
                TextChanged="txt_search_TextChanged"/>
-        <ListView x:Name="lst_produtos">
+        <ListView x:Name="lst_produtos" ItemSelected="lst_produtos_ItemSelected">
             <ListView.Header>
-                <Grid ColumnDefinitions="*, *, *, *, *, *">
+                <Grid ColumnDefinitions="*, *, *, *, *">
 
                     <Label Text="ID" FontAttributes="Bold" Grid.Column="0"/>
                     <Label Text="Descrição" FontAttributes="Bold" Grid.Column="1"/>
@@ -31,7 +31,7 @@
                         <ViewCell.ContextActions>
                             <MenuItem Text="Remover" Clicked="MenuItem_Clicked" IsDestructive="True" CommandParameter="{Binding .}"/>
                         </ViewCell.ContextActions>
-                        <Grid ColumnDefinitions="*, *, *, *, *, *">
+                        <Grid ColumnDefinitions="*, *, *, *, *">
 
                                 <Label Text="{Binding Id}" FontAttributes="Bold" Grid.Column="0"/>
                                 <Label Text="{Binding Descricao}" FontAttributes="Bold" Grid.Column="1"/>
