@@ -6,6 +6,7 @@ namespace MauiAppMinhasCompras.Models
     {
 
         string _descricao;
+        string _categoria;
         double _qnt;
         double _preco;
 
@@ -46,7 +47,19 @@ namespace MauiAppMinhasCompras.Models
                 _preco = value;
             }
         }
-        
+        public string Categoria { 
+            get => _categoria;
+            set
+            { 
+                if(value == null) 
+                { 
+                    throw new Exception("A categoria é obrigatória!");
+                }
+                _categoria = value;
+
+            } 
+        }
+
         public double Total { get=> Qnt * Preco; }
     }
 }

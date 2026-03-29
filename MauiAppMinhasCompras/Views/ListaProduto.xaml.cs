@@ -1,5 +1,6 @@
 using MauiAppMinhasCompras.Models;
 using System.Collections.ObjectModel;
+using System.Linq.Expressions;
 
 namespace MauiAppMinhasCompras.Views;
 
@@ -104,5 +105,35 @@ public partial class ListaProduto : ContentPage
         {
             DisplayAlert("Ops", ex.Message, "OK");
         }
+    }
+
+    private async void picker_filtro_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            string categoria = picker_filtro.SelectedItem?.ToString();
+
+            List<Produto> tmp = await App.Db.GetAll();
+
+            lista.Clear();
+
+            if (categoria == null)
+                tmp.ForEach(i => lista.Add(i));
+            else
+                tmp.Where(p => p.Categoria == categoria)
+                   .ToList()
+                   .ForEach(i => lista.Add(i));
+        }
+        catch (Exception ex)
+        {
+            DisplayAlert("Ops", ex.Message, "OK");
+        }
+
+       
+    }
+
+    private void Button_Clicked(object sender, EventArgs e)
+    {
+        picker_filtro.SelectedItem = null;
     }
 }

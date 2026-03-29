@@ -6,10 +6,10 @@ public partial class NovoProduto : ContentPage
 {
 	public NovoProduto()
 	{
-		InitializeComponent();
+        InitializeComponent();
 	}
 
-    [Obsolete]
+   
     private async void ToolbarItem_Clicked(object sender, EventArgs e)
     {
 		try
@@ -18,7 +18,8 @@ public partial class NovoProduto : ContentPage
 			{
 				Descricao = txt_descricao.Text,
 				Qnt = Convert.ToDouble(txt_quantidade.Text),
-                Preco = Convert.ToDouble(txt_preco.Text)
+                Preco = Convert.ToDouble(txt_preco.Text),
+				Categoria = picker_categoria.SelectedItem?.ToString()
             };
 
 			await App.Db.Insert(p);
